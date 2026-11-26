@@ -1,0 +1,10 @@
+{
+  "name": "liquid-glass-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Liquid Glass OS — Browser-Desktop-OS, vanilla HTML/CSS/JS, offline.",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "test:ui": "node tests/ui-matrix.mjs"
+  }
+}

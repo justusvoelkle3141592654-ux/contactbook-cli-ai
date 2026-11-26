@@ -1,0 +1,14 @@
+{
+  "name": "liquid-glass-os-desktop",
+  "version": "1.0.0",
+  "description": "Liquid Glass OS als Desktop-App (Electron-Hülle um die offline index.html).",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  },
+  "license": "UNLICENSED"
+}

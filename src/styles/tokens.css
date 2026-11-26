@@ -1,0 +1,107 @@
+/* Liquid Glass OS — Design-Tokens. Einzige Quelle der Wahrheit für Werte. */
+
+:root {
+  color-scheme: dark;
+  /* Flächen (Dark = Default) */
+  --bg-0: #0b0d12;
+  --bg-1: #10131b;
+  --bg-2: #161a24;
+  --bg-3: #1d2230;
+  --glass-1: rgba(255, 255, 255, 0.06);
+  --glass-2: rgba(255, 255, 255, 0.10);
+  --glass-3: rgba(255, 255, 255, 0.16);
+  --glass-solid: rgba(24, 28, 38, 0.82);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+
+  /* Kanten */
+  --stroke-light: rgba(255, 255, 255, 0.22);
+  --stroke-soft: rgba(255, 255, 255, 0.09);
+  --stroke-dark: rgba(0, 0, 0, 0.45);
+
+  /* Akzent (per JS gesetzt, Default Blau) */
+  --accent: #5b8cff;
+  --accent-soft: rgba(91, 140, 255, 0.12);
+  --accent-contrast: #ffffff;
+
+  /* Text (Kontrast ≥ 4.5:1 auf --bg-1) */
+  --text-1: #f2f4f8;
+  --text-2: #b6bdcc;
+  --text-3: #8790a3;
+  --danger: #ff6b6b;
+  --danger-soft: rgba(255, 107, 107, 0.14);
+  --ok: #5ed17a;
+
+  /* Größen */
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-15: 15px;
+  --fs-17: 17px;
+  --fs-22: 22px;
+  --fs-28: 28px;
+  --font: system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Radien */
+  --r-1: 10px;
+  --r-2: 14px;
+  --r-3: 20px;
+  --r-4: 28px;
+
+  /* Blur */
+  --blur-1: 12px;
+  --blur-2: 24px;
+  --blur-3: 40px;
+
+  /* Elevation */
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(0, 0, 0, 0.18);
+  --elev-2: 0 4px 12px rgba(0, 0, 0, 0.28), 0 10px 24px rgba(0, 0, 0, 0.22);
+  --elev-3: 0 12px 28px rgba(0, 0, 0, 0.36), 0 24px 56px rgba(0, 0, 0, 0.32);
+  --elev-4: 0 24px 60px rgba(0, 0, 0, 0.48), 0 48px 110px rgba(0, 0, 0, 0.36);
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+
+  /* Chrome */
+  --topbar-h: 34px;
+  --dock-size: 56px;
+  --dock-h: calc(var(--dock-size) + 26px);
+  --win-titlebar-h: 42px;
+  --brightness-veil: 0;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-0: #f4f5f7;
+  --bg-1: #eceef2;
+  --bg-2: #e2e5ec;
+  --bg-3: #d6dae3;
+  --glass-1: rgba(255, 255, 255, 0.42);
+  --glass-2: rgba(255, 255, 255, 0.58);
+  --glass-3: rgba(255, 255, 255, 0.74);
+  --glass-solid: rgba(250, 251, 253, 0.9);
+  --stroke-light: rgba(255, 255, 255, 0.9);
+  --stroke-soft: rgba(20, 24, 36, 0.10);
+  --stroke-dark: rgba(20, 24, 36, 0.18);
+  --text-1: #14171f;
+  --text-2: #4a5263;
+  --text-3: #687186;
+  --danger: #d8383b;
+  --danger-soft: rgba(216, 56, 59, 0.12);
+  --ok: #1f9d4a;
+  --elev-1: 0 1px 2px rgba(20, 24, 36, 0.08), 0 2px 6px rgba(20, 24, 36, 0.06);
+  --elev-2: 0 4px 12px rgba(20, 24, 36, 0.10), 0 10px 24px rgba(20, 24, 36, 0.07);
+  --elev-3: 0 12px 28px rgba(20, 24, 36, 0.12), 0 24px 56px rgba(20, 24, 36, 0.09);
+  --elev-4: 0 24px 60px rgba(20, 24, 36, 0.16), 0 48px 110px rgba(20, 24, 36, 0.10);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 1ms;
+    --dur-2: 1ms;
+    --dur-3: 1ms;
+  }
+}

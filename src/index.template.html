@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de" data-theme="dark" data-reduce="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Liquid Glass OS — ein Desktop-Betriebssystem im Browser, offline lauffähig.">
+<title>Liquid Glass OS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b8cff' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3C/svg%3E">
+<style>
+/*@CSS*/
+</style>
+</head>
+<body>
+<div id="stage" class="stage">
+  <div id="wallpaper" class="wallpaper" aria-hidden="true"></div>
+  <canvas id="wp-canvas" class="wp-canvas" aria-hidden="true" hidden></canvas>
+  <div id="desk-track" class="desk-track">
+    <div class="desk-layer" data-desk="0"></div>
+    <div class="desk-layer" data-desk="1"></div>
+  </div>
+  <div id="snap-preview" class="snap-preview" hidden aria-hidden="true"></div>
+  <div class="grain-layer" aria-hidden="true"></div>
+  <div id="brightness-veil" class="veil" aria-hidden="true"></div>
+</div>
+
+<header id="topbar" class="topbar glass" role="banner">
+  <button id="os-menu-btn" class="tb-btn logo" type="button" aria-haspopup="menu" aria-label="Systemmenü"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg></button>
+  <span id="tb-app" class="tb-app" aria-live="polite">Schreibtisch</span>
+  <div class="tb-right">
+    <button id="tb-errors" class="tb-btn tb-badge" type="button" hidden aria-label="Fehler"><span class="tb-badge-n">0</span></button>
+    <button id="tb-desk" class="tb-btn tb-desk" type="button">1 / 2</button>
+    <button id="tb-wifi" class="tb-btn" type="button" aria-pressed="true" aria-label="WLAN (simuliert)"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg></button>
+    <button id="tb-cc" class="tb-btn" type="button" aria-expanded="false" aria-controls="cc" aria-label="Kontrollzentrum"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg></button>
+    <button id="tb-nc" class="tb-btn" type="button" aria-expanded="false" aria-controls="nc" aria-label="Mitteilungen"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span id="tb-nc-count" hidden>0</span></button>
+    <button id="tb-spot" class="tb-btn" type="button" aria-label="Suche (Strg+K)"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+    <time id="tb-clock" class="tb-clock"></time>
+  </div>
+</header>
+
+<nav id="dock" class="dock glass" aria-label="Dock">
+  <div id="dock-items" class="dock-items" role="list"></div>
+</nav>
+
+<section id="cc" class="panel glass-strong" role="dialog" aria-labelledby="cc-title" hidden></section>
+
+<section id="nc" class="panel glass-strong" role="dialog" aria-labelledby="nc-title" hidden>
+  <header class="panel-head">
+    <h2 id="nc-title" class="panel-title">Mitteilungen</h2>
+    <div>
+      <button id="nc-clear" class="btn btn-sm" type="button">Alle löschen</button>
+      <button id="nc-close" class="btn-icon" type="button" aria-label="Mitteilungen schließen"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+  <div id="nc-list" class="nc-list"></div>
+</section>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<div id="menu-layer" class="menu-layer"></div>
+<div id="dialog-layer" class="dialog-layer" hidden></div>
+
+<div id="spotlight" class="spotlight" role="dialog" aria-modal="true" aria-label="Suche" hidden>
+  <div class="spot-box glass-strong">
+    <div class="spot-field">
+      <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="spot-input" class="spot-input" type="text" placeholder="Apps, Dateien, Einstellungen suchen" autocomplete="off" spellcheck="false" aria-label="Suche">
+    </div>
+    <div id="spot-list" class="spot-list" role="listbox" aria-label="Treffer"></div>
+  </div>
+</div>
+
+<div id="lock" class="lock" role="dialog" aria-label="Gesperrt" hidden>
+  <div id="lock-time" class="lock-time num"></div>
+  <div id="lock-date" class="lock-date"></div>
+  <div class="lock-user">
+    <div class="lock-avatar" aria-hidden="true">G</div>
+    <div class="lock-name">Gast</div>
+    <button id="lock-btn" class="lock-btn" type="button">Anmelden</button>
+    <div class="lock-hint">Beliebige Taste oder Klick zum Anmelden</div>
+  </div>
+</div>
+
+<div id="boot" class="boot" role="status" aria-live="polite">
+  <svg class="ico boot-logo" aria-hidden="true"><use href="#i-logo"/></svg>
+  <div class="boot-title">Liquid Glass OS</div>
+  <div class="boot-track"><div id="boot-bar" class="boot-bar"></div></div>
+  <ul id="boot-log" class="boot-log"></ul>
+</div>
+
+<script>
+/*@JS*/
+</script>
+</body>
+</html>
